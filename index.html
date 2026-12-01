@@ -3,51 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLAT Practicals Archive</title>
+  <title>IoT Practicals Archive</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Formal Language &amp; Automata Theory Practicals</h1>
-    <p>Select a practical below to view it inline, open it in a new tab, or download the PDF.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <span class="eyebrow">Embedded Systems &amp; IoT Lab</span>
+        <h1>IoT Practicals Archive</h1>
+        <p>Browse lab manuals, Arduino sketches, circuit diagrams, and simulation outputs.</p>
+      </div>
+      <div class="header-badge" id="pdf-count">13 Practicals</div>
+    </div>
   </header>
 
   <main class="container">
-    <aside class="sidebar">
-      <h2>Practicals</h2>
-      <ul id="pdf-list">
-        <!-- Populated dynamically by script.js -->
-      </ul>
+    <aside class="sidebar" aria-label="Practicals navigation">
+      <div class="sidebar-top">
+        <h2>All Practicals</h2>
+        <label class="search-label" for="pdf-search">Filter practicals</label>
+        <input
+          id="pdf-search"
+          type="search"
+          placeholder="Search by title or topic..."
+          autocomplete="off"
+        />
+      </div>
+
+      <ul id="pdf-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No matching practicals found.</p>
     </aside>
 
-    <section class="viewer-panel">
+    <section class="viewer-panel" aria-label="PDF viewer">
       <div class="viewer-toolbar">
-        <h2 id="current-title">Select a practical</h2>
+        <div class="title-group">
+          <span class="category-pill" id="current-category">Lab</span>
+          <h2 id="current-title">Loading practical...</h2>
+          <p id="current-meta" class="current-meta"></p>
+        </div>
+
         <div class="actions">
-          <a id="open-btn" class="btn" href="pdfs/practical-1.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="nav-buttons">
+            <button id="prev-btn" type="button" class="btn" aria-label="Previous practical">
+              &larr; Prev
+            </button>
+            <button id="next-btn" type="button" class="btn" aria-label="Next practical">
+              Next &rarr;
+            </button>
+          </div>
+          <a
+            id="open-btn"
+            class="btn"
+            href="pdfs/01-arduino-raspberry-pi-setup.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Open in New Tab
           </a>
-          <a id="download-btn" class="btn btn-primary" href="pdfs/practical-1.pdf" download>
+          <a
+            id="download-btn"
+            class="btn btn-primary"
+            href="pdfs/01-arduino-raspberry-pi-setup.pdf"
+            download
+          >
             Download PDF
           </a>
         </div>
       </div>
 
-      <!-- Inline PDF embed with fallback link for browsers that cannot render PDFs inline -->
       <iframe
         id="pdf-frame"
-        src="pdfs/practical-1.pdf"
-        title="PDF Practical Viewer"
-      >
-        <p>
-          Your browser does not support inline PDF viewing.
-          <a id="fallback-link" href="pdfs/practical-1.pdf" download>Download the PDF instead</a>.
-        </p>
-      </iframe>
+        src="pdfs/01-arduino-raspberry-pi-setup.pdf"
+        title="IoT Practical PDF Viewer"
+      ></iframe>
     </section>
   </main>
 
-  <script src="script.js?v=1"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
